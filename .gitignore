@@ -1,0 +1,5 @@
+task1/.terraform
+task1/.terraform/**
+task1/.terraform/**
+task1/terraform.tfstate.d/dev
+task1/.terraform/modules/modules.json

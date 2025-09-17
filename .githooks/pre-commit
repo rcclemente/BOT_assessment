@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# Auto-generate README.md for Terraform modules
+# Requires terraform-docs: https://terraform-docs.io/
+
+set -e
+
+# Check if terraform-docs is installed
+if ! command -v terraform-docs &> /dev/null; then
+    echo "terraform-docs not found. Install with: brew install terraform-docs"
+    exit 1
+fi
+
+# Find all module directories
+MODULE_DIRS=$(find modules -name "*.tf" -exec dirname {} \; | sort -u)
+
+if [ -z "$MODULE_DIRS" ]; then
+    echo "No Terraform modules found in modules/"
+    exit 0
+fi
+
+echo "Generating README.md for Terraform modules..."
+
+for MODULE_DIR in $MODULE_DIRS; do
+    if [ -f "$MODULE_DIR/main.tf" ] || [ -f "$MODULE_DIR/variables.tf" ]; then
+        echo "  → $MODULE_DIR"
+
+        # Generate README.md
+        terraform-docs markdown table --output-file README.md --output-mode inject "$MODULE_DIR"
+
+        # Add to git if README was modified
+        if [ -f "$MODULE_DIR/README.md" ]; then
+            git add "$MODULE_DIR/README.md"
+        fi
+    fi
+done
+
+echo "✅ Module documentation updated"

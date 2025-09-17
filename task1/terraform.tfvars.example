@@ -1,0 +1,25 @@
+# Example Terraform Variables File
+# Copy this file to terraform.tfvars and customize for your environment
+# Or use environment-specific files: dev.tfvars, staging.tfvars, production.tfvars
+
+project_name = "your-project-name"
+owner        = "Your Team"
+aws_region   = "ap-southeast-2"
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+max_azs  = 3
+
+# NAT Gateway Configuration
+enable_nat_gateway     = true
+single_nat_gateway     = false  # Set to true for cost savings in dev
+one_nat_gateway_per_az = true   # Set to false if using single NAT
+
+create_database_subnets = true
+enable_flow_logs       = true   # Set to false for cost savings in dev
+
+additional_tags = {
+  CostCenter = "YourCostCenter"
+  Owner      = "YourTeam"
+  Purpose    = "YourPurpose"
+}
